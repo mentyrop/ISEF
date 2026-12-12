@@ -8,6 +8,7 @@ import BiographyDialog, { PersonPortrait } from './BiographyDialog'
 import { biographyLabels } from './biographies'
 import { initialLanguage, isLanguage, localizedUrl } from './language'
 import ContactMap from './ContactMap'
+import MexicoMeeting from './MexicoMeeting'
 
 function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={`brand${footer ? ' footer-brand' : ''}`} href="#home" aria-label="ISEF — Ice Sport Exchange Foundation">
@@ -35,7 +36,7 @@ function Flag({ index, label = '' }: { index: number; label?: string }) {
   return <span className={`flag flag-${index}`}><img src={asset(flags[index])} alt={label} loading="lazy" width="70" height="46" /></span>
 }
 
-function Geography({ copy, eyebrow, countryLabel }: { copy: Copy; eyebrow: string; countryLabel: string }) {
+function Geography({ copy, language, eyebrow, countryLabel }: { copy: Copy; language: Language; eyebrow: string; countryLabel: string }) {
   const [selected, setSelected] = useState<CountryId>('mexico')
   const [mexicoVisible, setMexicoVisible] = useState(false)
   return <section className="geography container" id="geography" aria-labelledby="geography-title">
@@ -64,6 +65,7 @@ function Geography({ copy, eyebrow, countryLabel }: { copy: Copy; eyebrow: strin
         {flags.slice(1).map(flag => <img key={flag} src={asset('aafa5.svg')} alt="" />)}
       </div>
     </div>
+    <MexicoMeeting language={language} />
   </section>
 }
 
@@ -236,7 +238,7 @@ export default function App() {
         </section>
 
         <div className="people-region">
-          <Geography copy={copy} eyebrow={design.geographyEyebrow} countryLabel={design.countryLabel} />
+          <Geography copy={copy} language={language} eyebrow={design.geographyEyebrow} countryLabel={design.countryLabel} />
         </div>
 
           <section className="team" id="team" aria-labelledby="team-title">

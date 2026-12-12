@@ -34,7 +34,7 @@ test('Telegram scrolls content below an in-flow header and keeps section navigat
     expect(await pane.evaluate(el => el.getBoundingClientRect().bottom)).toBe(size.height)
   }
 
-  await page.getByRole('link', { name: 'ISEF — Ice Sport Exchange Foundation', exact: true }).click()
+  await header.getByRole('link', { name: 'ISEF — Ice Sport Exchange Foundation', exact: true }).click()
   await page.getByRole('link', { name: 'Узнать о фонде', exact: true }).click()
   await expect.poll(() => sectionGap('activities')).toBeCloseTo(20, 0)
   await page.getByRole('button', { name: 'Открыть меню', exact: true }).click()
